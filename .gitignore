@@ -1,2 +1,5 @@
 .DS_Store
 /designhub
+
+# JetBrains IDE settings
+.idea/
