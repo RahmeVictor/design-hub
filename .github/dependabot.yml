@@ -1,0 +1,25 @@
+# Dependency-update automation. GitHub Actions are SHA-pinned (`@<sha> # vX.Y.Z`) and
+# Dependabot updates the pin and the version comment together.
+# Toolchain policy: stable versions only.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: "ci"
+    groups:
+      actions:
+        patterns: ["*"]
+
+  # Stdlib-only today (no go.sum), so this is quiet until a module is required.
+  - package-ecosystem: "gomod"
+    directory: "/"
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: "build"
+    groups:
+      go-deps:
+        patterns: ["*"]
